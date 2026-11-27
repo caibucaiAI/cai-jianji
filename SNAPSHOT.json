@@ -1,0 +1,131 @@
+{
+  "date": "2026-11-27",
+  "kind": "private-current-version-baseline",
+  "localSkill": "/Users/caitlyn/.claude/skills/cai-jianji",
+  "styleSource": "/Users/caitlyn/Documents/Obsidian Vault/A.菜菜的/01-创作系统/01-IP与向外展示/菜菜的整体风格和偏好/02-偏好库",
+  "originalSkillFileCount": 24,
+  "localOriginalModified": false,
+  "scope": "当前Skill及其相关样式快照，不包含原片、完整视频工程或账号凭据",
+  "sourceFiles": [
+    {
+      "path": "SKILL.md",
+      "bytes": 8954,
+      "sha256": "cbf69ca3889ac443a316c2c10f73e7df7c111943864392a713a252c20bcdbe35"
+    },
+    {
+      "path": "assets/fonts/Songti.ttc",
+      "bytes": 66933080,
+      "sha256": "6873ac2ccab5c2e74d87d6b690f3773098dd6a6238805363a3b3567f2caf6f47"
+    },
+    {
+      "path": "assets/fonts/fenbi.ttf",
+      "bytes": 10657316,
+      "sha256": "76b6a44f008de3a6253783d3c662b31b8cdf9f2a27295b02f8a5430a17beda9f"
+    },
+    {
+      "path": "assets/fonts/huangyou.ttf",
+      "bytes": 9745240,
+      "sha256": "0b23e5f227144c60cb604321ad036c98f4c6414ba9cc346766f09e5d3e02179d"
+    },
+    {
+      "path": "assets/fonts/pingfang.ttc",
+      "bytes": 78201856,
+      "sha256": "6bccdb1a967b2ae7e856927eb559591b2ce05656b0d4ad2764b9c9429f12c0b7"
+    },
+    {
+      "path": "assets/fonts/shs-heavy.ttf",
+      "bytes": 9264380,
+      "sha256": "d5ee80a08b8b55374d052ce01cdb4233575894f105e8bf33da84bd928d7def1a"
+    },
+    {
+      "path": "assets/logo片尾.mp4",
+      "bytes": 1031832,
+      "sha256": "55937cbc473d0c777cade02452d6b30458751b5938139bc3a171ed5a02399245"
+    },
+    {
+      "path": "assets/sfx/bo.wav",
+      "bytes": 75314,
+      "sha256": "9e9da5d49d86e86bfab8f2562c38438b031ff812c9e4a30298431d607c31b8b6"
+    },
+    {
+      "path": "assets/sfx/bo1.wav",
+      "bytes": 65326,
+      "sha256": "d25f1ee797029b59752e46fc4a218f1a490729c5a3b8d6cc169ab390e28b6b8e"
+    },
+    {
+      "path": "assets/sfx/cash.wav",
+      "bytes": 431414,
+      "sha256": "e9c399f4b7f67a027db27cb0cc815fe8613f91c9b000809939c927c8d5142cbd"
+    },
+    {
+      "path": "assets/sfx/ding.wav",
+      "bytes": 225778,
+      "sha256": "554c9ce3b9bebbd3f00c2d908bdc3ab086dfae2179f920cc36e94c2fd4e8109d"
+    },
+    {
+      "path": "assets/sfx/ding1.wav",
+      "bytes": 145530,
+      "sha256": "8a9cc81d342dbd06389f60b9866788e4f7975b0d8e798c5a562728611168b50a"
+    },
+    {
+      "path": "assets/sfx/dong.wav",
+      "bytes": 43982,
+      "sha256": "db5073697ae2a904c057579091d2afd279cf7f528feee571e7d3282526b4bd0f"
+    },
+    {
+      "path": "assets/sfx/shua.wav",
+      "bytes": 90358,
+      "sha256": "822646d0533f6442a483be3dff429d79dd0f8ef7cc3a6be8754eee31c9fac24d"
+    },
+    {
+      "path": "assets/样机底_入园渐变.png",
+      "bytes": 431096,
+      "sha256": "783d2b20e49e220b3ad352ffcf82d175a8a6628a99e5612de1f0d19536fc37f1"
+    },
+    {
+      "path": "references/剪辑流程.md",
+      "bytes": 6888,
+      "sha256": "1dd0f16e0061f30365276db60b13cad0f07d764d75b159bea28f955116d92f02"
+    },
+    {
+      "path": "references/活动探展流程.md",
+      "bytes": 2053,
+      "sha256": "9905236382c8b47bd5e6638986f948308eb30b72c641b362c4ebe2bd5646890f"
+    },
+    {
+      "path": "references/活动案例-灵波成片.md",
+      "bytes": 5719,
+      "sha256": "6ce71b0c0c484988a5c7d985198379f9089d9a24ec1d94197876caac40267ff3"
+    },
+    {
+      "path": "references/粉白手绘白板.md",
+      "bytes": 826,
+      "sha256": "4f0f8493540e4a30fbbf443636692cbd80d3d37a54260776240b0249606ff05d"
+    },
+    {
+      "path": "scripts/cover.py",
+      "bytes": 10259,
+      "sha256": "dac650622dd5401ecc08c54f542a9a13b2876ec5b160ab6eb1a0623f043d619f"
+    },
+    {
+      "path": "scripts/edl_template.py",
+      "bytes": 7051,
+      "sha256": "2e6b7c3daeb3e9d96f3ea3b266cd6c6416bfcfd82998506819582075e0336e63"
+    },
+    {
+      "path": "scripts/find_frame.py",
+      "bytes": 1834,
+      "sha256": "023192e1ad6416ba8ef5a6b938b8238b33cc1df8e76f294fe566ea84882ccc74"
+    },
+    {
+      "path": "scripts/pick_frames.sh",
+      "bytes": 1086,
+      "sha256": "294c3e5b4f13bf97897424852248e103c167dd308ac71190357f78a1f0a8cb91"
+    },
+    {
+      "path": "scripts/render_template.py",
+      "bytes": 37412,
+      "sha256": "abe53458b1a67ce29af591a63c2b88c01f886e5a6e86b666722112b869e67f78"
+    }
+  ]
+}

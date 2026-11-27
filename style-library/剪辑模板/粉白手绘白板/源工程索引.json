@@ -1,0 +1,28 @@
+{
+  "template": "pink-handdrawn-whiteboard",
+  "name": "粉白手绘白板",
+  "specification": "/Users/caitlyn/Documents/Obsidian Vault/A.菜菜的/01-创作系统/01-IP与向外展示/菜菜的整体风格和偏好/02-偏好库/12-剪辑模板-粉白手绘白板.md",
+  "skill_entry": "/Users/caitlyn/.claude/skills/cai-jianji/references/粉白手绘白板.md",
+  "v2_project": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V2",
+  "v3_project": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V3_一秒封面",
+  "sample_mp4": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V3_一秒封面/商业化口播_成片V3_一秒封面.mp4",
+  "source_files": {
+    "drawkit.py": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V2/工程/drawkit.py",
+    "build_assets.py": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V2/工程/build_assets.py",
+    "events.json": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V2/工程/events.json",
+    "subtitles.json": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V2/工程/subtitles.json",
+    "render_layers.py": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V2/工程/render_layers.py",
+    "render_final.py": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V2/工程/render_final.py",
+    "make_draft.py": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V2/工程/make_draft.py",
+    "animation-styles-LICENSE.txt": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V2/工程/animation-styles-LICENSE.txt"
+  },
+  "intro_script": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V3_一秒封面/工程/add_cover.py",
+  "selected_cover": "/Users/caitlyn/Documents/Obsidian Vault/A.菜菜的/01-创作系统/01-IP与向外展示/菜菜的整体风格和偏好/02-偏好库/剪辑模板/粉白手绘白板/封面_轻粉手绘纸片.png",
+  "fonts": {
+    "subtitle_sc": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V2/素材/PingFangSC-Regular.ttf",
+    "chalk": "/Users/caitlyn/.claude/skills/cai-jianji/assets/fonts/fenbi.ttf",
+    "cute": "/Users/caitlyn/Movies/JianyingPro/User Data/Cache/effect/7316746541820023306/e7226d59672ac424570ad6504c8241a0/励字敲可爱简 中粗.ttf"
+  },
+  "draft": "/Users/caitlyn/Desktop/1125商业化/商业化口播剪辑/正式制作_A版V3_一秒封面/剪映多轨草稿/1125商业化_A版手绘_成片V3_一秒封面",
+  "limitations": "索引引用原工程；非独立打包，不可直接覆盖示例工程；素材内部图标非全部剪映原生矢量。"
+}
