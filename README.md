@@ -5,10 +5,10 @@
 ## 目录
 
 - `SKILL.md`：剪辑 Skill 当前入口，保持本地原文。
-- `scripts/`：粗剪、渲染、封面、挑帧、2 秒分镜预览与手绘定格过场引擎（`doodle_engine.py`、`storyboard_preview.py`）。
+- `scripts/`：粗剪、渲染、封面、挑帧、2 秒分镜预览、手绘圆点路线进度条模板（`progress_bar_dotted.py`）与手绘定格过场引擎（`doodle_engine.py`、`storyboard_preview.py`）。
 - `references/`：剪辑流程、6 列分镜脚本模板、活动探展案例与粉白手绘模板入口。
-- `assets/`：本地 Skill 所用字体、音效（含 Foley 真实手绘音效）、底图、菜菜小人动作库（`caicai_poses/`）及片尾素材。
-- `style-library/`：当前 Skill 所引用的 Obsidian 06–13 号偏好／样式文档快照，含粉白手绘模板参考图与粉底黑线手绘定格过场模板。
+- `assets/`：本地 Skill 所用字体、音效（含 Foley 真实手绘音效）、底图、菜菜小人动作与大头素材库（`caicai_poses/`）及片尾素材。
+- `style-library/`：当前 Skill 所引用的 Obsidian 06–13 号偏好／样式文档快照，含粉白手绘白板、粉底黑线手绘定格过场与手绘圆点路线进度条参考图。
 - `SNAPSHOT.json`：初始基线备份日期、来源与文件校验记录。
 
 ## 使用与恢复

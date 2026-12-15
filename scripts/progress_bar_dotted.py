@@ -1,26 +1,36 @@
 #!/usr/bin/env python3
 """
-Reusable Plan C Hand-Drawn Dotted Route Progress Bar (手绘圆点路线进度条 · 圣诞小人双态版)
-for cai-jianji 3:4 (1080x1440) pure-white screen-recording videos.
+Reusable Hand-Drawn Dotted Route Progress Bar (手绘圆点路线进度条 · 通用模板)
+for cai-jianji 3:4 (1080x1440) pure-white / cream-pink screen-recording videos.
 
 Features:
 - Frameless pure-white top bar (1080x150, ~10.4% of 1440px height, no big top title)
 - Hand-drawn soft-pink chalk brush stroke (#EE8AAE) for completed route + gray chalk dots for upcoming + warm-gold finish star
 - fenbi.ttf chapter labels (30pt inactive, 35pt active in matching #EE8AAE soft pink, supports any 3-6 chapters)
-- Automatic dual-head sprite switching (lowered bottom_y=134, target_h=70 for airy gap below titles):
-  * Walking between titles -> caicai_head_xmas_side_C.png (side profile + gentle 1.8px bob)
-  * Arriving at chapter title -> caicai_head_xmas_front_B.png (front squint-smile)
+- Built-in head presets + custom avatar support:
+  * head_style="xmas" (default): dual-state xmas heads (walking -> caicai_head_xmas_side_C.png + 1.8px bob;
+    arriving at chapter station -> caicai_head_xmas_front_B.png; head_h=70, head_bottom_y=134)
+  * head_style="daily": everyday Caicai hand-drawn avatar (caicai_head_avatar.png; head_h=54, head_bottom_y=122)
+  * Or pass custom head_front_path / head_side_path for any future theme
 - Pre-rendered caching (<0.3ms/frame) for fast 30fps video compositing.
 
-Usage:
+Usage (Python):
     from progress_bar_dotted import DottedProgressBar
-    bar = DottedProgressBar(["开场", "单猫唱歌", "多猫跳舞", "带货Vlog", "收尾"])
+    # Everyday video:
+    bar = DottedProgressBar(["开场", "痛点", "实操演示", "总结"], head_style="daily")
+    # Christmas / dual-state video:
+    bar = DottedProgressBar(["开场", "单猫唱歌", "多猫跳舞", "带货Vlog", "收尾"], head_style="xmas")
     # At chapter station:
     bar_img = bar.render(active_idx=2, progress_x=bar.xs[2], at_station=True)
     # Walking between chapters:
     bar_img = bar.render(active_idx=1, progress_x=420, at_station=False, bob_y=1.2)
+
+Usage (CLI quick preview):
+    uv run --offline --quiet --python 3.12 --with pillow --with numpy \\
+      python scripts/progress_bar_dotted.py --chapters "开场,痛点,实操,总结" --head-style daily --out preview.png
 """
 
+import argparse
 import os
 import math
 import random
@@ -31,6 +41,7 @@ SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_FENBI = os.path.join(SKILL_DIR, "assets", "fonts", "fenbi.ttf")
 DEFAULT_HEAD_FRONT = os.path.join(SKILL_DIR, "assets", "caicai_poses", "caicai_head_xmas_front_B.png")
 DEFAULT_HEAD_SIDE = os.path.join(SKILL_DIR, "assets", "caicai_poses", "caicai_head_xmas_side_C.png")
+DEFAULT_HEAD_DAILY = os.path.join(SKILL_DIR, "assets", "caicai_poses", "caicai_head_avatar.png")
 
 SOFT_PINK = (238, 138, 174)  # #EE8AAE unified active title & chalk stroke
 
@@ -45,6 +56,16 @@ def _draw_centered(draw, text, cx, cy, font, fill):
     draw.text((cx - tw / 2 - bb[0], cy - th / 2 - bb[1]), text, font=font, fill=fill)
 
 
+def _add_soft_backing(im, bg_rgb):
+    """For transparent-interior line-art avatars, place a crisp bg-colored oval behind the face so track lines never bleed through."""
+    w, h = im.size
+    backing = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(backing)
+    bd.ellipse([int(w * 0.14), int(h * 0.14), int(w * 0.86), int(h * 0.90)], fill=bg_rgb + (255,))
+    backing.alpha_composite(im)
+    return backing
+
+
 class DottedProgressBar:
     def __init__(
         self,
@@ -53,20 +74,36 @@ class DottedProgressBar:
         bar_h=150,
         track_y=94,
         text_cy=32,
-        head_bottom_y=134,
-        head_h=70,
+        head_bottom_y=None,
+        head_h=None,
         accent_rgb=SOFT_PINK,
+        bg_rgb=(255, 255, 255),
+        show_star=True,
+        head_style="xmas",
         font_path=DEFAULT_FENBI,
-        head_front_path=DEFAULT_HEAD_FRONT,
-        head_side_path=DEFAULT_HEAD_SIDE,
+        head_front_path=None,
+        head_side_path=None,
     ):
         self.chapters = list(chapters)
         self.W = width
         self.bar_h = bar_h
         self.track_y = track_y
         self.text_cy = text_cy
-        self.head_bottom_y = head_bottom_y
         self.accent_rgb = accent_rgb
+        self.bg_rgb = bg_rgb
+        self.head_style = head_style
+
+        is_daily = (head_style == "daily" and head_front_path is None and head_side_path is None)
+        if head_h is None:
+            head_h = 54 if is_daily else 70
+        if head_bottom_y is None:
+            head_bottom_y = 122 if is_daily else 134
+        self.head_bottom_y = head_bottom_y
+
+        if head_front_path is None:
+            head_front_path = DEFAULT_HEAD_DAILY if is_daily else DEFAULT_HEAD_FRONT
+        if head_side_path is None:
+            head_side_path = head_front_path if is_daily else DEFAULT_HEAD_SIDE
 
         n = len(self.chapters)
         if n == 5 and width == 1080:
@@ -131,27 +168,31 @@ class DottedProgressBar:
         f_ch_act = _load_font(font_path, 35 if n >= 5 else 36)
         self.plates = []
         for act_idx in range(n):
-            plate = Image.new("RGBA", (width, bar_h), (255, 255, 255, 255))
+            plate = Image.new("RGBA", (width, bar_h), bg_rgb + (255,))
             pd = ImageDraw.Draw(plate)
             for idx, (label, cx) in enumerate(zip(self.chapters, self.xs)):
                 is_act, is_done = idx == act_idx, idx < act_idx
                 col = accent_rgb + (255,) if is_act else ((108, 98, 102, 255) if is_done else (178, 170, 174, 255))
                 _draw_centered(pd, label, cx, text_cy, f_ch_act if is_act else f_ch, col)
-            cx_s, cy_s, outer_r = self.xs[-1] + 44, track_y - 1, 10
-            pts = [
-                (
-                    cx_s + math.cos(-math.pi / 2 + i * math.pi / 5) * (outer_r if i % 2 == 0 else outer_r * 0.44),
-                    cy_s + math.sin(-math.pi / 2 + i * math.pi / 5) * (outer_r if i % 2 == 0 else outer_r * 0.44),
-                )
-                for i in range(10)
-            ]
-            pd.polygon(pts, fill=(248, 204, 96, 255))
-            pd.line(pts + [pts[0]], fill=(96, 84, 72, 235), width=2, joint="curve")
+            if show_star:
+                cx_s, cy_s, outer_r = self.xs[-1] + 44, track_y - 1, 10
+                pts = [
+                    (
+                        cx_s + math.cos(-math.pi / 2 + i * math.pi / 5) * (outer_r if i % 2 == 0 else outer_r * 0.44),
+                        cy_s + math.sin(-math.pi / 2 + i * math.pi / 5) * (outer_r if i % 2 == 0 else outer_r * 0.44),
+                    )
+                    for i in range(10)
+                ]
+                pd.polygon(pts, fill=(248, 204, 96, 255))
+                pd.line(pts + [pts[0]], fill=(96, 84, 72, 235), width=2, joint="curve")
             self.plates.append(plate)
 
-        # 4. Load & resize dual-state Caicai heads (front B / side C)
+        # 4. Load & resize Caicai heads
         hb = Image.open(head_front_path).convert("RGBA")
         hc = Image.open(head_side_path).convert("RGBA")
+        if is_daily:
+            hb = _add_soft_backing(hb, bg_rgb)
+            hc = _add_soft_backing(hc, bg_rgb)
         self.head_front = hb.resize((int(round(hb.width * head_h / hb.height)), head_h), Image.Resampling.LANCZOS)
         self.head_side = hc.resize((int(round(hc.width * head_h / hc.height)), head_h), Image.Resampling.LANCZOS)
 
@@ -186,9 +227,9 @@ class DottedProgressBar:
                 continue
             yw = self.track_y + math.sin(cx * 0.024) * 1.4
             if cx < progress_x:
-                od.ellipse([cx - 6, yw - 6, cx + 6, yw + 6], fill=self.accent_rgb + (255,), outline=(255, 255, 255, 255), width=2)
+                od.ellipse([cx - 6, yw - 6, cx + 6, yw + 6], fill=self.accent_rgb + (255,), outline=self.bg_rgb + (255,), width=2)
             else:
-                od.ellipse([cx - 5.5, yw - 5.5, cx + 5.5, yw + 5.5], fill=(255, 255, 255, 255), outline=(198, 188, 194, 255), width=2)
+                od.ellipse([cx - 5.5, yw - 5.5, cx + 5.5, yw + 5.5], fill=self.bg_rgb + (255,), outline=(198, 188, 194, 255), width=2)
         bar.alpha_composite(ov)
 
         head = self.head_front if at_station else self.head_side
@@ -196,8 +237,31 @@ class DottedProgressBar:
         return bar.convert("RGB")
 
 
+def _cli():
+    p = argparse.ArgumentParser(description="Quick preview for cai-jianji DottedProgressBar")
+    p.add_argument("--chapters", default="开场,单猫唱歌,多猫跳舞,带货Vlog,收尾", help="Comma-separated chapter titles (3-6)")
+    p.add_argument("--head-style", choices=["xmas", "daily"], default="xmas", help="Avatar preset: xmas (dual-state) or daily")
+    p.add_argument("--active", type=int, default=2, help="Active chapter index (0-based)")
+    p.add_argument("--walking", action="store_true", help="Render mid-segment walking state instead of at-station")
+    p.add_argument("--out", default="", help="Optional output PNG path")
+    args = p.parse_args()
+
+    chapters = [c.strip() for c in args.chapters.split(",") if c.strip()]
+    bar = DottedProgressBar(chapters, head_style=args.head_style)
+    act = max(0, min(len(chapters) - 1, args.active))
+    if args.walking and act < len(chapters) - 1:
+        px = (bar.xs[act] + bar.xs[act + 1]) / 2.0
+        im = bar.render(act, px, at_station=False, bob_y=1.2)
+    else:
+        im = bar.render(act, bar.xs[act], at_station=True)
+
+    if args.out:
+        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+        im.save(args.out)
+        print(f"Saved preview ({args.head_style}): {args.out} {im.size}")
+    else:
+        print(f"Smoke test OK ({args.head_style}): {im.size}")
+
+
 if __name__ == "__main__":
-    bar = DottedProgressBar(["开场", "单猫唱歌", "多猫跳舞", "带货Vlog", "收尾"])
-    im1 = bar.render(1, 425, at_station=False)
-    im2 = bar.render(2, bar.xs[2], at_station=True)
-    print("Smoke test OK:", im1.size, im2.size)
+    _cli()
