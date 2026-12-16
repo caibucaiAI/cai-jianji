@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>菜菜的三款进度条</title>
+<style>
+@font-face{font-family:CaicaiChalk;src:url(data:font/ttf;base64,/* FONT */)}
+*{box-sizing:border-box}body{margin:0;background:#fbf5f2;color:#442936;font:15px/1.6 system-ui,sans-serif}
+main{width:min(880px,95%);margin:24px auto 60px}h1{font:32px CaicaiChalk,system-ui;margin:8px 0}
+small,p{color:#7d6269}p{margin:0 0 14px}header,nav,section,details{padding:0 18px}
+nav{position:sticky;top:0;background:#fbf5f2f7;padding:12px 8px;display:flex;align-items:center;gap:10px;z-index:1}
+input[type=range]{accent-color:#cf487b;min-width:55px;flex:1}
+button{background:white;border:1px solid #eedce0;border-radius:20px;cursor:pointer;color:#90475c;padding:8px 16px}
+button:first-child{background:#932f58;color:white}output{font-variant-numeric:tabular-nums;min-width:54px;text-align:right}
+section{background:white;margin:10px 0 15px;border-radius:20px;border:1px solid #eedce0;overflow:hidden;padding:13px 0 5px}
+h2{font-size:16px;margin:0 18px;display:flex;align-items:center;gap:12px}
+small{font-weight:400;font-size:13px}canvas{display:block;width:100%;height:auto}
+details{padding:14px;background:#f6e9e9;border-radius:14px}summary{cursor:pointer}
+label{display:block;margin:10px 0}input[type=text]{border:1px solid #dec2c8;padding:10px;border-radius:6px;width:100%;font:inherit}
+#msg{color:#ab3051} @media(max-width:520px){h2{font-size:14px}nav{gap:5px}button{padding:7px 10px}small{font-size:11px}}
+</style>
+<main><header><h1>菜菜的三款进度条</h1><p>同一组章名，同一段时间。拖动看侧脸行进，点「下一站」看正脸笑。</p></header>
+<nav><button id="play">暂停</button><button id="next">下一站</button><input aria-label="预览时间" id="seek" type="range" min="0" step="1" value="0"><output id="time"></output></nav>
+<section><h2>01　圣诞圆点 <small>圣诞帽 · 圆点路线 · 星星</small></h2><canvas data-theme="xmas"></canvas></section>
+<section><h2>02　闲聊力语音 <small>重建示意 · 对话气泡与声波</small></h2><canvas data-theme="voice"></canvas></section>
+<section><h2>03　鼠标线 <small>光标点一下，沿着鼠标线前进</small></h2><canvas data-theme="mouse"></canvas></section>
+<details><summary>试一组新章名和报幕时间</summary>
+<label>章名（3–6 个，每个建议 2–4 字）<input type="text" id="names" value="开场，画画，整理手机，玩游戏，剪视频，测人格"></label>
+<label>每章开始的秒数（第一项为 0，按顺序填写）<input type="text" id="starts" value="0，3，6，9，12，15"></label>
+<button id="apply">更新三款预览</button><span id="msg" role="status"></span>
+</details></main>
+<script>
+/* RENDERER */
+</script>
+<script>
+const pics=/* HEADS */;
+const get=id=>document.getElementById(id),bars=[...document.querySelectorAll('canvas')],heads={};
+const fps=30,seek=get('seek'),play=get('play');
+let plan,frame=0,epoch=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function paint(f) {
+  for(const canvas of bars)CaicaiBars.draw(canvas,heads,canvas.dataset.theme,plan,f);
+  frame=f;seek.value=f;get('time').textContent=(f/fps).toFixed(2)+' s';
+}
+function toggle(on) {
+  playing=on;play.textContent=on?'暂停':'播放';epoch=performance.now()-frame*1000/fps;
+}
+function apply(){
+  const before=plan;
+  try{
+    const split=id=>get(id).value.split(/[，,]/).map(s=>s.trim());
+    const starts=split('starts').map(t=>t?Math.round(Number(t)*fps):NaN);
+    plan=CaicaiBars.layout(split('names'),starts,fps);
+    paint(0);seek.max=starts.at(-1)+2*fps-1;toggle(playing);get('msg').textContent='';
+  }catch(e){
+    plan=before;if(before)paint(frame);get('msg').textContent='　'+e.message;
+    if(!before)throw e;
+  }
+}
+function tick(now){
+  if(playing){
+    const f=Math.floor(Math.max(0,now-epoch)*fps/1000)%(Number(seek.max)+1);
+    if(f!==frame)paint(f);
+  }
+  requestAnimationFrame(tick);
+}
+window.ready=(async()=>{
+  await document.fonts.load('34px CaicaiChalk');
+  await Promise.all(Object.keys(pics).map(async k=>{
+    const im=new Image();im.src=pics[k];await im.decode();heads[k]=im;
+  }));
+  for(const canvas of bars){canvas.width=2160;canvas.height=480}
+  apply();
+  get('apply').onclick=apply;
+  play.onclick=()=>toggle(!playing);
+  seek.oninput=()=>{toggle(false);paint(Number(seek.value))};
+  get('next').onclick=()=>{toggle(false);paint(plan.starts.find(f=>f>frame)??0)};
+  requestAnimationFrame(tick);return true;
+})();
+</script></html>
